@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Posts — LinkedIn Auto Poster{% endblock %}
+{% block content %}
+<h1 style="margin-bottom:1.5rem;">All Posts</h1>
+<p style="margin-bottom:1rem;"><a href="/">← Back to Dashboard</a></p>
+<div class="card">
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Media</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Scheduled</th>
+                    <th>Published</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for post in posts %}
+                {% set img_url = post.image_path | upload_url %}
+                {% set vid_url = video_url_for_post(post.id, post.video_path) %}
+                <tr>
+                    <td>{{ post.id }}</td>
+                    <td class="media-cell">
+                        <div class="media-stack">
+                            {% if img_url %}
+                            <a href="{{ img_url }}" target="_blank" rel="noopener">
+                                <img src="{{ img_url }}" alt="{{ post.title }}" class="media-thumb" loading="lazy">
+                            </a>
+                            {% endif %}
+                            {% if vid_url %}
+                            <video class="media-video" controls preload="metadata">
+                                <source src="{{ vid_url }}" type="video/mp4">
+                            </video>
+                            {% endif %}
+                            {% if not img_url and not vid_url %}
+                            <span class="media-none">—</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td><a href="/posts/page/edit/{{ post.id }}">{{ post.title }}</a></td>
+                    <td><span class="badge badge-{{ post.status }}">{{ post.status }}</span></td>
+                    <td>{{ post.scheduled_at.strftime("%Y-%m-%d %H:%M") if post.scheduled_at else "—" }}</td>
+                    <td>{{ post.published_at.strftime("%Y-%m-%d %H:%M") if post.published_at else "—" }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" style="text-align:center;">No posts found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

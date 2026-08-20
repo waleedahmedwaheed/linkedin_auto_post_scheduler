@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Settings — LinkedIn Auto Poster{% endblock %}
+{% block content %}
+<h1 style="margin-bottom:1.5rem;">Settings</h1>
+
+<div class="card">
+    <h2 style="margin-bottom:1rem;">LinkedIn Connection</h2>
+    <p>Status: <span class="status-{{ linkedin_status }}">{{ linkedin_status | replace("_", " ") | title }}</span></p>
+    <p style="color:var(--muted); margin:0.5rem 0 1rem;">
+        Connect LinkedIn once using a persistent browser profile. You will log in manually — passwords are never stored.
+    </p>
+    <button id="connectBtn" class="btn btn-primary">Connect LinkedIn</button>
+    <button id="checkBtn" class="btn btn-secondary" style="margin-left:0.5rem;">Check Status</button>
+    <div id="connectResult" style="margin-top:1rem;"></div>
+</div>
+
+<div class="card">
+    <h2 style="margin-bottom:1rem;">AI Configuration</h2>
+    <p>AI Enabled: <strong>{{ "Yes" if ai_enabled else "No" }}</strong></p>
+    <p>Active Provider: <strong>{{ ai_provider_name }}</strong></p>
+    {% if anthropic_enabled %}
+    <p>Anthropic Model: {{ anthropic_model }}</p>
+    {% endif %}
+    <p>Cursor Model: {{ cursor_model }}</p>
+    <p style="color:var(--muted); margin-top:0.5rem;">
+        Set <code>ANTHROPIC_API_KEY</code> (preferred) or <code>CURSOR_API_KEY</code> in <code>.env</code>.
+        Image prompts can use Claude via <code>IMAGE_PROVIDER=anthropic</code>.
+    </p>
+</div>
+
+<div class="card">
+    <h2 style="margin-bottom:1rem;">Application</h2>
+    <p>Timezone: <strong>{{ timezone }}</strong></p>
+    <p>LinkedIn Headless Mode: <strong>{{ linkedin_headless }}</strong></p>
+    <p style="color:var(--muted); margin-top:0.5rem;">
+        Edit <code>.env</code> to change APP_TIMEZONE, LINKEDIN_HEADLESS, and other settings.
+    </p>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+document.getElementById('connectBtn').addEventListener('click', async function() {
+    const result = document.getElementById('connectResult');
+    result.innerHTML = '<div class="alert alert-info">Opening LinkedIn login in browser. Complete login manually (including MFA/CAPTCHA if prompted)...</div>';
+    try {
+        const resp = await fetch('/linkedin/connect', { method: 'POST' });
+        const data = await resp.json();
+        if (resp.ok) {
+            result.innerHTML = '<div class="alert alert-success">' + data.message + '</div>';
+        } else {
+            result.innerHTML = '<div class="alert alert-error">' + (data.message || 'Connection failed') + '</div>';
+        }
+    } catch (e) {
+        result.innerHTML = '<div class="alert alert-error">' + e.message + '</div>';
+    }
+});
+
+document.getElementById('checkBtn').addEventListener('click', async function() {
+    const result = document.getElementById('connectResult');
+    try {
+        const resp = await fetch('/linkedin/status');
+        const data = await resp.json();
+        result.innerHTML = '<div class="alert alert-info">Status: ' + data.status + ' (logged in: ' + data.logged_in + ')</div>';
+    } catch (e) {
+        result.innerHTML = '<div class="alert alert-error">' + e.message + '</div>';
+    }
+});
+</script>
+{% endblock %}

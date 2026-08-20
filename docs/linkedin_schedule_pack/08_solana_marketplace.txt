@@ -1,0 +1,23 @@
+Solana dApps need the on-chain program and the full-stack backend designed together.
+
+Sol Marketplace is a decentralized freelance job marketplace on Solana.
+
+Components:
+→ Rust Solana program for job listings, bidding, and payments
+→ React/TypeScript frontend with Solana Web3.js
+→ Node/Express backend with MongoDB for off-chain metadata
+→ Wallet-based authentication
+
+Architecture:
+Wallet connect → Job posted on-chain → Bids submitted via program → Escrow/payment logic in Rust → Frontend reads chain state via Web3.js
+
+Key challenge:
+Mapping UX-friendly job data to account structures Solana programs can efficiently store.
+
+Tech: Rust (Solana), Anchor ecosystem, React, TypeScript, Solana Web3.js, Node.js, MongoDB
+
+My CV explicitly lists Anchor (Solana) and Rust — this project demonstrates that stack in production-shaped code.
+
+Shipping Solana programs with usable frontends?
+
+#Solana #Rust #Web3 #React #SmartContracts #dApp #Blockchain #FullStack

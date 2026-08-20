@@ -1,0 +1,24 @@
+Marketplace platforms combine search, payments, escrow, and domain-specific intelligence.
+
+CardBoom is a TCG/figures marketplace with a serious backend:
+
+→ NestJS API with PostgreSQL, Redis, Elasticsearch
+→ Next.js 14 frontend
+→ TypeORM for data layer
+→ Tesseract OCR for card/figure recognition
+→ React Native mobile app with Supabase
+→ P2P listings, escrow, crypto payments, portfolio tracking
+
+Architecture:
+Listing upload → OCR/feature extraction → Search index (Elasticsearch) → Escrow/payment flow → Portfolio analytics
+
+Key challenge:
+Domain-specific fraud detection and OCR accuracy on user-uploaded card images — generic e-commerce patterns don't apply.
+
+Tech: NestJS, Next.js, PostgreSQL, Redis, Elasticsearch, Tesseract, React Native
+
+Senior full-stack scope: API design, search infrastructure, mobile, and domain AI features in one product.
+
+Building vertical marketplaces with search and trust layers?
+
+#NestJS #NextJS #PostgreSQL #Marketplace #OCR #FullStack #TypeScript #FinTech

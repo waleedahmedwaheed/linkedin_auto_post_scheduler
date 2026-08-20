@@ -1,0 +1,21 @@
+Never trust the frontend's transaction hash.
+
+In Web3 fintech projects (Sniperflo vault deposits, 0x token flows), the backend must:
+
+1. Receive tx hash from client
+2. Wait for chain confirmation
+3. Parse contract events
+4. Only then update user balance in MongoDB/PostgreSQL
+
+Failure modes if you skip this:
+→ Pending tx treated as confirmed
+→ Reorg drops a "confirmed" deposit
+→ Wrong contract address credited
+
+Tech: ethers v6 event parsing, Solidity vault contracts
+
+This is basic Web3 backend hygiene — but I see it skipped in MVPs that never reach production.
+
+Building Web3 backends? Verification first, UI second.
+
+#Web3 #Solidity #Backend #Security #ethersjs #Fintech #SmartContracts

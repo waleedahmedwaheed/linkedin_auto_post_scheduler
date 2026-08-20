@@ -1,0 +1,15 @@
+.env
+browser/linkedin_profile/
+playwright-browsers/
+data/*.db
+uploads/
+uploads/generated/
+linkedin/images/
+logs/
+__pycache__/
+*.pyc
+venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/

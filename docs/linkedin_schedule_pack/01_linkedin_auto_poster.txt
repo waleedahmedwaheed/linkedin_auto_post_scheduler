@@ -1,0 +1,29 @@
+Most LinkedIn schedulers depend on brittle unofficial APIs.
+
+I built a local automation stack instead:
+
+Problem:
+→ Schedule and publish personal LinkedIn posts reliably
+→ Support images without manual re-upload every time
+→ Handle MFA/CAPTCHA without bypassing security
+
+What I built (linkedin-auto-poster):
+→ FastAPI dashboard + SQLite for drafts and scheduling
+→ APScheduler checks due posts every 30 seconds
+→ Playwright with a persistent browser profile (login once, reuse session)
+→ Centralized UI selectors — when LinkedIn changes DOM, update one file
+→ OpenAI image generation with local Pillow fallback
+
+Architecture:
+Browser profile → Playwright automation → Post composer (text + media) → Status tracked in SQLite
+
+Key challenge:
+LinkedIn's composer modal and media upload flow break silently. Strict modal detection and skipping dismiss logic during upload fixed false failures.
+
+Tech: Python, FastAPI, Playwright, SQLite, APScheduler, OpenAI gpt-image-1.5, Pillow
+
+Lesson: Production browser automation is mostly state management and selector maintenance — not "click and pray."
+
+Building anything similar with Playwright for ops automation?
+
+#Playwright #Python #FastAPI #Automation #LinkedIn #FullStack #AIEngineering #BuildInPublic

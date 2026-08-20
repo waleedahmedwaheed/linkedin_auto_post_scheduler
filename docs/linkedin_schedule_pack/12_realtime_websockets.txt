@@ -1,0 +1,20 @@
+Batch AI responses work for email drafts. Live coaching sessions don't.
+
+Beyond BookSmart uses Socket.IO for real-time coach-client sessions while RAG retrieval runs in parallel.
+
+Pattern:
+→ WebSocket channel for session events
+→ JWT role checks (Coach / Client / Admin) on connection
+→ RAG retrieval for methodology-grounded AI responses
+→ OpenAI GPT-4 for co-pilot suggestions
+
+Phase 2 added WebRTC video (MiroTalk P2P) — another latency-sensitive layer.
+
+Key lesson:
+If your AI product has live users watching responses stream in, polling REST endpoints won't cut it. WebSocket infrastructure is part of AI product engineering.
+
+Tech: Node.js, Socket.IO, Next.js, MongoDB, OpenAI
+
+Building real-time AI features in 2026? Start with connection auth and message schemas before the model.
+
+#WebSocket #SocketIO #RealTime #AIProduct #NodeJS #OpenAI #FullStack

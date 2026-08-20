@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LinkedIn Auto Poster{% endblock %}</title>
+    <style>
+        :root {
+            --primary: #0a66c2;
+            --primary-dark: #004182;
+            --bg: #f3f2ef;
+            --card: #ffffff;
+            --text: #191919;
+            --muted: #666666;
+            --border: #e0e0e0;
+            --success: #057642;
+            --warning: #b24020;
+            --danger: #cc1016;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+        .navbar {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .navbar-brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .navbar-nav { display: flex; gap: 1rem; list-style: none; }
+        .navbar-nav a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+        }
+        .navbar-nav a:hover { background: var(--bg); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+        .card {
+            background: var(--card);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .stat-value { font-size: 2rem; font-weight: 700; color: var(--primary); }
+        .stat-label { color: var(--muted); font-size: 0.875rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-sm { padding: 0.25rem 0.5rem; font-size: 0.75rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: var(--bg); font-weight: 600; }
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-draft { background: #e8e8e8; color: #333; }
+        .badge-scheduled { background: #dbeafe; color: #1e40af; }
+        .badge-linkedin_scheduled { background: #cfe2ff; color: #084298; }
+        .badge-publishing { background: #fef3c7; color: #92400e; }
+        .badge-published { background: #d1fae5; color: var(--success); }
+        .badge-failed { background: #fee2e2; color: var(--danger); }
+        .badge-cancelled { background: #f3f4f6; color: var(--muted); }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.25rem; font-weight: 600; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        .form-group textarea { min-height: 200px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        .alert-error { background: #fee2e2; color: var(--danger); }
+        .alert-info { background: #dbeafe; color: #1e40af; }
+        .alert-success { background: #d1fae5; color: var(--success); }
+        .status-connected { color: var(--success); font-weight: 600; }
+        .status-login_required { color: var(--danger); font-weight: 600; }
+        .status-unknown { color: var(--warning); font-weight: 600; }
+        .table-responsive { overflow-x: auto; }
+        .media-cell { min-width: 140px; }
+        .media-thumb {
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            display: block;
+            cursor: pointer;
+        }
+        .media-video {
+            width: 120px;
+            height: 72px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: #000;
+        }
+        .media-none { color: var(--muted); font-size: 0.875rem; }
+        .media-stack { display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start; }
+        .media-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+            .navbar { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">LinkedIn Auto Poster</a>
+        <ul class="navbar-nav">
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/posts/page/create">Create Post</a></li>
+            <li><a href="/settings">Settings</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

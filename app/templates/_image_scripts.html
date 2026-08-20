@@ -1,0 +1,75 @@
+<script>
+(function() {
+    const postId = {{ post_id | default(none, true) | tojson }};
+    const styleEl = document.getElementById('image_style');
+    const titleEl = document.getElementById('title');
+    const contentEl = document.getElementById('content');
+    const statusEl = document.getElementById('imageGenStatus');
+    const previewBox = document.getElementById('imagePreviewBox');
+    const previewImg = document.getElementById('imagePreview');
+    const previewPathEl = document.getElementById('image_preview_path');
+    const regenBtn = document.getElementById('regenerateImageBtn');
+    const removeBtn = document.getElementById('removeImageBtn');
+
+    function setPreview(data) {
+        if (data.image_url) {
+            previewImg.src = data.image_url + '?t=' + Date.now();
+            previewBox.style.display = 'block';
+            previewPathEl.value = data.image_path || '';
+            regenBtn.disabled = false;
+            removeBtn.disabled = false;
+        }
+    }
+
+    async function generateImage(regenerate) {
+        const title = titleEl.value.trim();
+        const content = contentEl.value.trim();
+        const style = styleEl.value;
+        if (!title) { alert('Enter a title first.'); return; }
+
+        statusEl.textContent = regenerate ? 'Regenerating...' : 'Generating image locally...';
+        try {
+            let resp;
+            if (postId) {
+                const url = regenerate
+                    ? `/api/images/regenerate/${postId}`
+                    : `/api/images/generate/${postId}`;
+                resp = await fetch(url, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({style})
+                });
+            } else {
+                resp = await fetch('/api/images/preview', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({title, content, style})
+                });
+            }
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.detail || 'Generation failed');
+            setPreview(data);
+            statusEl.textContent = 'Image generated locally (1200×627 PNG)';
+        } catch (e) {
+            statusEl.textContent = e.message;
+        }
+    }
+
+    document.getElementById('generateImageBtn').addEventListener('click', () => generateImage(false));
+    regenBtn.addEventListener('click', () => generateImage(true));
+
+    removeBtn.addEventListener('click', async function() {
+        if (postId) {
+            try {
+                await fetch(`/api/images/${postId}`, {method: 'DELETE'});
+            } catch (e) { /* ignore */ }
+        }
+        previewBox.style.display = 'none';
+        previewImg.src = '';
+        previewPathEl.value = '';
+        regenBtn.disabled = true;
+        removeBtn.disabled = true;
+        statusEl.textContent = 'Image removed.';
+    });
+})();
+</script>

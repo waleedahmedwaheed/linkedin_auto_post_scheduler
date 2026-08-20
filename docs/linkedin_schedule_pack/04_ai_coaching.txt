@@ -1,0 +1,29 @@
+Therapy-adjacent AI products have a higher bar for safety and context.
+
+Beyond BookSmart is an AI-powered coaching platform I contributed to with a full-stack TypeScript architecture.
+
+Problem:
+Coaches need AI assistance grounded in methodology — not generic ChatGPT answers — during live client sessions.
+
+What the stack includes:
+→ Node.js/Express backend with MongoDB
+→ Next.js frontend
+→ OpenAI GPT-4 for Coach Co-Pilot responses
+→ RAG knowledge base tied to Compass Methodology
+→ Real-time sessions via Socket.IO WebSockets
+→ JWT auth with Coach / Client / Admin roles
+→ Phase 2: WebRTC video via MiroTalk P2P integration
+
+Architecture:
+Coach session → WebSocket channel → RAG retrieval over methodology docs → GPT-4 co-pilot → Risk monitoring layer
+
+Key challenge:
+Balancing responsive real-time UX with retrieval latency and role-based access control.
+
+Tech: TypeScript, Node.js, Express, Next.js, MongoDB, Socket.IO, OpenAI, AWS S3
+
+For 2026: domain-specific RAG + real-time delivery beats generic LLM wrappers for vertical SaaS.
+
+Working on vertical AI products with live user sessions?
+
+#FullStack #TypeScript #RAG #OpenAI #WebSocket #NextJS #AIProduct #SaaS

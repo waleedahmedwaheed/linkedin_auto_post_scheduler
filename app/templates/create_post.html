@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Create Post — LinkedIn Auto Poster{% endblock %}
+{% block content %}
+<h1 style="margin-bottom:1.5rem;">Create New Post</h1>
+
+{% if error %}
+<div class="alert alert-error">{{ error }}</div>
+{% endif %}
+
+<form method="post" action="/posts/page/create" enctype="multipart/form-data" id="postForm">
+    <div class="card">
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" required value="{{ form.title if form else '' }}">
+        </div>
+        <div class="form-group">
+            <label for="content">Post Content</label>
+            <textarea id="content" name="content" required>{{ form.content if form else '' }}</textarea>
+        </div>
+        {% if ai_enabled %}
+        <div class="form-group">
+            <button type="button" id="generateBtn" class="btn btn-secondary">Generate with AI</button>
+            <span id="generateStatus" style="margin-left:0.5rem; color:var(--muted);"></span>
+        </div>
+        {% endif %}
+        <div class="form-row">
+            <div class="form-group">
+                <label for="scheduled_date">Scheduled Date</label>
+                <input type="date" id="scheduled_date" name="scheduled_date">
+            </div>
+            <div class="form-group">
+                <label for="scheduled_time">Scheduled Time</label>
+                <input type="time" id="scheduled_time" name="scheduled_time">
+            </div>
+        </div>
+    </div>
+
+    {% set image_url = none %}
+    {% set image_path = none %}
+    {% set image_style = none %}
+    {% include "_image_panel.html" %}
+
+    <div class="card" style="margin-top:1rem;">
+        <div class="actions">
+            <button type="submit" name="action" value="draft" class="btn btn-secondary">Save Draft</button>
+            <button type="submit" name="action" value="schedule" class="btn btn-primary">Schedule Post</button>
+            <button type="submit" name="action" value="publish" class="btn btn-success">Publish Now</button>
+        </div>
+    </div>
+</form>
+{% endblock %}
+{% block extra_scripts %}
+{% include "_image_scripts.html" %}
+{% if ai_enabled %}
+<script>
+document.getElementById('generateBtn').addEventListener('click', async function() {
+    const topic = document.getElementById('title').value.trim();
+    if (!topic) { alert('Enter a title/topic first.'); return; }
+    const status = document.getElementById('generateStatus');
+    status.textContent = 'Generating...';
+    try {
+        const resp = await fetch('/api/ai/generate', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({topic, tone: 'professional', length: 'medium'})
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || 'Generation failed');
+        document.getElementById('content').value = data.content;
+        status.textContent = 'Generated!';
+    } catch (e) { status.textContent = e.message; }
+});
+</script>
+{% endif %}
+{% endblock %}

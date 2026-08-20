@@ -1,0 +1,27 @@
+Web3 products fail when the frontend talks directly to contracts with no service layer.
+
+The 0x (Zero-X) project exposes blockchain functionality through a structured backend.
+
+Problem:
+Gateway product needs ERC20, ERC721 asset NFTs, fractionalization, orderbook, and DAO workflows — without every client reimplementing contract calls.
+
+Architecture (0x blockchain service):
+→ TypeScript/Hardhat + Foundry for Solidity contracts
+→ Express REST API wrapping contract interactions
+→ PostgreSQL/Sequelize for off-chain state
+→ Redis + BullMQ for job queues
+→ NATS for messaging
+→ Pinata IPFS for metadata storage
+
+Contracts include BL-USDC ERC20, asset NFTs, fractionalizer per org, working-capital contribution flows.
+
+Key challenge:
+Keeping on-chain and off-chain state consistent across async job processing.
+
+Tech: Solidity, Hardhat, Foundry, TypeScript, Express, PostgreSQL, Redis, ethers.js
+
+My CV lists Solidity, PyTeal, Anchor/Rust — this EVM work is part of that blockchain delivery experience at Octaloop.
+
+Designing RWA or tokenization platforms with a proper API gateway?
+
+#Solidity #Web3 #RWA #Tokenization #NodeJS #SmartContracts #DeFi #FullStack

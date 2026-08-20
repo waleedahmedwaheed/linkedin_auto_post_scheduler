@@ -1,0 +1,28 @@
+Job application automation only works if document generation and browser flows are separated cleanly.
+
+Octaloop's resume tailoring system combines both.
+
+Problem:
+Generate tailored PDF/DOCX resumes per job description, then support automated application workflows.
+
+Stack (resume-tailoring):
+→ Node.js/Express API with MongoDB
+→ OpenAI for resume customization per job posting
+→ pdf-parse and docx generation for document output
+→ Playwright + Apify for job-board interaction scripts
+→ AWS S3 for document storage
+→ Next.js frontend
+
+Architecture:
+Job description in → OpenAI tailors resume content → PDF/DOCX rendered → Optional Playwright application flow
+
+Key challenge:
+Scraping and form automation break on every UI change — same lesson as LinkedIn automation: isolate selectors, log failures, allow manual fallback.
+
+Tech: Node.js, Express, MongoDB, OpenAI, Playwright, Apify, AWS S3, Next.js
+
+2026 trend connection: LLM content generation + reliable browser automation = operational AI, not just chat.
+
+Automating hiring workflows on your team?
+
+#OpenAI #Playwright #NodeJS #Automation #DocumentGeneration #AIAutomation #FullStack

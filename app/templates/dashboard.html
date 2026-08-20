@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — LinkedIn Auto Poster{% endblock %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+    <h1>Dashboard</h1>
+    <a href="/posts/page/create" class="btn btn-primary">Create New Post</a>
+</div>
+
+{% if linkedin_status == "login_required" %}
+<div class="alert alert-error">
+    LinkedIn login required. <a href="/settings">Connect LinkedIn</a> to start publishing.
+</div>
+{% elif linkedin_status == "unknown" %}
+<div class="alert alert-info">
+    LinkedIn status unknown. Visit <a href="/settings">Settings</a> to connect and verify.
+</div>
+{% endif %}
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.total }}</div>
+        <div class="stat-label">Total Posts</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.draft }}</div>
+        <div class="stat-label">Draft</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.scheduled }}</div>
+        <div class="stat-label">Scheduled</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.published }}</div>
+        <div class="stat-label">Published</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.failed }}</div>
+        <div class="stat-label">Failed</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2 style="margin-bottom:1rem;">Posts</h2>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Media</th>
+                    <th>Title</th>
+                    <th>Scheduled Time</th>
+                    <th>Status</th>
+                    <th>Published At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for post in posts %}
+                {% set img_url = post.image_path | upload_url %}
+                {% set vid_url = video_url_for_post(post.id, post.video_path) %}
+                <tr>
+                    <td>{{ post.id }}</td>
+                    <td class="media-cell">
+                        <div class="media-stack">
+                            {% if img_url %}
+                            <span class="media-label">Image</span>
+                            <a href="{{ img_url }}" target="_blank" rel="noopener">
+                                <img src="{{ img_url }}" alt="{{ post.title }}" class="media-thumb" loading="lazy">
+                            </a>
+                            {% endif %}
+                            {% if vid_url %}
+                            <span class="media-label">Video</span>
+                            <video class="media-video" controls preload="metadata">
+                                <source src="{{ vid_url }}" type="video/mp4">
+                            </video>
+                            {% endif %}
+                            {% if not img_url and not vid_url %}
+                            <span class="media-none">—</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td>{{ post.title }}</td>
+                    <td>{{ post.scheduled_at.strftime("%Y-%m-%d %H:%M") if post.scheduled_at else "—" }}</td>
+                    <td><span class="badge badge-{{ post.status }}">{{ post.status }}</span></td>
+                    <td>{{ post.published_at.strftime("%Y-%m-%d %H:%M") if post.published_at else "—" }}</td>
+                    <td>
+                        <div class="actions">
+                            <a href="/posts/page/edit/{{ post.id }}" class="btn btn-secondary btn-sm">Edit</a>
+                            {% if post.status in ["draft", "scheduled", "failed"] %}
+                            <form method="post" action="/posts/page/{{ post.id }}/publish" style="display:inline;">
+                                <button type="submit" class="btn btn-success btn-sm">Publish Now</button>
+                            </form>
+                            {% endif %}
+                            {% if post.status == "scheduled" %}
+                            <form method="post" action="/posts/page/{{ post.id }}/cancel" style="display:inline;">
+                                <button type="submit" class="btn btn-secondary btn-sm">Cancel</button>
+                            </form>
+                            {% endif %}
+                            {% if post.status not in ["publishing", "published"] %}
+                            <form method="post" action="/posts/page/{{ post.id }}/delete" style="display:inline;" onsubmit="return confirm('Delete this post?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" style="text-align:center; color:var(--muted);">No posts yet. Create your first post!</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<p style="color:var(--muted); font-size:0.875rem;">Timezone: {{ timezone }}</p>
+{% endblock %}

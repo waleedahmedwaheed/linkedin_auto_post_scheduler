@@ -1,0 +1,21 @@
+My current role at Octaloop Technologies (Sept 2025–present) explicitly includes:
+
+→ CI/CD pipelines on AWS
+→ Automated testing for safe releases
+→ Caching and query optimization
+→ Proactive monitoring and alerting
+
+This isn't separate from feature work — it's how senior delivery works.
+
+Patterns I apply across projects:
+→ pytest for Python services (linkedin-auto-poster, agentic_system)
+→ Centralized config via .env + pydantic settings
+→ Structured logging with rotation (app.log, linkedin.log)
+→ Docker for Rust trading bot deployment (arbritage)
+
+2026 senior engineer expectation:
+You own the release path, not just the feature branch.
+
+What's your minimum bar before merging to production?
+
+#CICD #AWS #Testing #SeniorEngineer #DevOps #Python #SoftwareEngineering

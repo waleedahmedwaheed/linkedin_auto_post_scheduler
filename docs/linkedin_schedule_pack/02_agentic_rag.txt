@@ -1,0 +1,27 @@
+Unbounded AI agents fail in client demos — fast.
+
+At Octaloop I work on agentic RAG systems designed for production conversations, not hype slides.
+
+Real problem:
+Enterprise teams need AI that retrieves policy documents, drafts answers, and shows its reasoning — but won't auto-execute write actions without approval.
+
+What we built (Octaloop Agentic Desk):
+→ Sequential pipeline: Planner → Retriever → Drafter → Evaluator
+→ RAG over seeded enterprise policies with source citations
+→ Human-in-the-loop gate before any simulated write action
+→ Live agent trace so stakeholders see each decision step
+→ Mid-demo document upload (.md / .txt)
+
+Architecture:
+User query → Planner → Vector retriever (local JSON + NumPy index) → Drafter (OpenAI) → Evaluator → Approval UI → Action
+
+Key challenge:
+Demo-safe agent design — show autonomy without uncontrolled side effects.
+
+Tech: FastAPI, OpenAI, React 19, Vite, local vector index
+
+This maps directly to 2026 agentic AI trends: narrow tool scope, observable trajectories, approval before external actions.
+
+How are you gating write actions in your agent pipelines?
+
+#AgenticAI #RAG #LLM #FastAPI #React #AIEngineering #HumanInTheLoop #EnterpriseAI

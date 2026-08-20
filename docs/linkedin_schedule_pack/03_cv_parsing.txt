@@ -1,0 +1,25 @@
+Recruiters don't need another chatbot wrapper. They need structured CV intelligence.
+
+Problem:
+Upload a PDF or Word CV → extract skills, score relevance, categorize findings — consistently.
+
+Project: Univis AI CV analyzer
+→ FastAPI backend accepts PDF/DOCX uploads
+→ LangChain + LangGraph orchestrate parsing and analysis
+→ OpenAI for keyword extraction and relevance scoring
+→ Pinecone + Elasticsearch in the retrieval stack
+→ Next.js 15 frontend for results presentation
+
+Architecture:
+File upload → Document parser (PyPDF/docx) → LLM analysis chain → Scored output (0–100) + categorized sections
+
+Key challenge:
+Unstructured document layouts break naive text extraction. Pipeline design matters more than prompt tuning alone.
+
+Tech: FastAPI, LangChain, LangGraph, OpenAI, Pinecone, Elasticsearch, MongoDB, Next.js
+
+My MS research background (graph-based paper recommendation, IEEE Access 2019) aligns with this — ranking and relevance from structured relationships, not just keyword matching.
+
+Building document AI pipelines for hiring or compliance use cases?
+
+#DocumentAI #LangChain #FastAPI #LLM #CVParsing #NextJS #AIEngineering #RecruitmentTech

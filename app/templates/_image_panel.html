@@ -1,0 +1,41 @@
+{# Image generation panel — include on create/edit post pages #}
+<div class="card" style="margin-top:1rem;" id="imagePanel">
+    <h2 style="margin-bottom:1rem;">Post Image</h2>
+    <div class="form-row">
+        <div class="form-group">
+            <label for="image_style">Style</label>
+            <select id="image_style" name="image_style">
+                <option value="professional" {% if image_style == 'professional' or not image_style %}selected{% endif %}>Professional</option>
+                <option value="technical" {% if image_style == 'technical' %}selected{% endif %}>Technical</option>
+                <option value="minimal" {% if image_style == 'minimal' %}selected{% endif %}>Minimal</option>
+                <option value="architecture" {% if image_style == 'architecture' %}selected{% endif %}>Architecture</option>
+                <option value="comparison" {% if image_style == 'comparison' %}selected{% endif %}>Comparison</option>
+                <option value="ai" {% if image_style == 'ai' %}selected{% endif %}>AI</option>
+                <option value="3d" {% if image_style == '3d' %}selected{% endif %}>3D</option>
+            </select>
+        </div>
+    </div>
+    <div class="actions" style="margin-bottom:1rem;">
+        <button type="button" id="generateImageBtn" class="btn btn-primary">Generate Image</button>
+        <button type="button" id="regenerateImageBtn" class="btn btn-secondary" {% if not image_url %}disabled{% endif %}>Regenerate</button>
+        <button type="button" id="removeImageBtn" class="btn btn-danger" {% if not image_url %}disabled{% endif %}>Remove</button>
+    </div>
+    <span id="imageGenStatus" style="color:var(--muted); font-size:0.875rem;"></span>
+    {% if openai_images_enabled %}
+    <p style="color:var(--muted); font-size:0.8rem; margin-top:0.5rem;">Image provider: {{ image_provider_label }}</p>
+    {% else %}
+    <p style="color:var(--muted); font-size:0.8rem; margin-top:0.5rem;">Image provider: Local Pillow (add ANTHROPIC_API_KEY or OPENAI_API_KEY)</p>
+    {% endif %}
+
+    <div id="imagePreviewBox" style="margin-top:1rem; {% if not image_url %}display:none;{% endif %}">
+        <p style="font-weight:600; margin-bottom:0.5rem;">Image Preview</p>
+        <img id="imagePreview" src="{{ image_url or '' }}" alt="Post image preview"
+             style="max-width:100%; border-radius:8px; border:1px solid var(--border);">
+        <input type="hidden" id="image_preview_path" name="image_preview_path" value="{{ image_path or '' }}">
+    </div>
+
+    <div class="form-group" style="margin-top:1rem;">
+        <label for="image">Or upload a different image</label>
+        <input type="file" id="image" name="image" accept="image/*">
+    </div>
+</div>
